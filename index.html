@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Just For You</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fdeff2, #f9f3ff);
+      font-family: "Arial", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 22px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #d16ba5;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 25px;
+      background: #d16ba5;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #b8578f;
+    }
+
+    #message {
+      margin-top: 20px;
+      color: #7a4a6d;
+      display: none;
+      font-size: 14px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff9ebc;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft background music -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5c6b6c1d8c.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>Just for you 🤍</h1>
+
+    <p>
+      I just wanted to say this softly…  
+      I never get tired of your attention,  
+      and I never feel bothered by you.
+    </p>
+
+    <p>
+      Your presence is gentle, comforting,  
+      and it truly means something to me ✨
+    </p>
+
+    <p>
+      I hope we always stay friends,  
+      with the same warmth and simplicity 🌸
+    </p>
+
+    <button onclick="showMessage()">just for you</button>
+
+    <div id="message">
+      💌 Thank you for being kind, real,  
+      and exactly yourself.
+    </div>
+  </div>
+
+  <!-- Hearts -->
+  <script>
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
